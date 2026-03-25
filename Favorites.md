@@ -1,5 +1,5 @@
-# Favorites
-Created by: David
+# Favorites  
+Created by: David  
 Let's user add and remove favorites, and sort favorites first.
 
 
