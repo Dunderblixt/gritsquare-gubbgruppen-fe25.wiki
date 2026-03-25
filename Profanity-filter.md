@@ -1,6 +1,8 @@
 # Profanity filter
 Created by: Mohammed
 
+**censor.js:**
+
 import { profanityList } from "./profanityList.js";
 
 export function censorBadWords(text) {
