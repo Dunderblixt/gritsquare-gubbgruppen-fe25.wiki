@@ -1,7 +1,7 @@
 # Translator  
 Created by: Ali
 
-Translate.js:  
+**translate.js:**  
 
 let currentLang = 'sv';  
 let googleReady = false;  
