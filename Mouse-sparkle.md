@@ -24,5 +24,5 @@ document.addEventListener("mousemove", function(e) {
 
   sparkle.addEventListener("animationend", () => {  
     sparkle.remove();  
-  });  
+   });  
 });  
