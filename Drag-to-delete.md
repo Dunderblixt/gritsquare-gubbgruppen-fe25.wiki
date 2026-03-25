@@ -2,6 +2,8 @@
 
 Created by: Mohammed
 
+**dragdelete.js:**
+
 export function setupDragAndDelete(deleteUser, getAllUsers, displayAllUsers) {
 
 const deleteZone = document.getElementById("deleteZone");
