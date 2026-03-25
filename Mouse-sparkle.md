@@ -1,6 +1,6 @@
 # Mouse Sparkle
 
-created by: Elias
+created by: Elias  
 **trail.js:**
 
 function getCurrentSparkleColor() {  
