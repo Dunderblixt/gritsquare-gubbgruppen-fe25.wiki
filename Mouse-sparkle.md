@@ -2,8 +2,8 @@
 
 created by: Elias
 
-function getCurrentSparkleColor() {
-  const isLight = document.documentElement.getAttribute("data-theme") === "light";
+function getCurrentSparkleColor() {  
+  const isLight = document.documentElement.getAttribute("data-theme") === "light";  
   return isLight ? "#ff7f00" : "#003554"; 
 }
 
