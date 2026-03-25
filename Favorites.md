@@ -2,6 +2,7 @@
 Created by: David  
 Let's user add and remove favorites, and sort favorites first.
 
+**favorites.js:**
 
 import {
   addFavoriteByUserId,  
