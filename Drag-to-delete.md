@@ -1,5 +1,7 @@
 # Drag to Delete
 
+Created by: Mohammed
+
 export function setupDragAndDelete(deleteUser, getAllUsers, displayAllUsers) {
 
 const deleteZone = document.getElementById("deleteZone");
