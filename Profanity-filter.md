@@ -1,4 +1,5 @@
 # Profanity filter
+Created by: Mohammed
 
 import { profanityList } from "./profanityList.js";
 
