@@ -5,6 +5,8 @@ The Sign-in feature allows you to sign in to your google-account and post messag
 By clicking the "Sign in with Google"-button you open a popup-window that let's you log in.
 Once logged in the "Username" field disappears, and your Google name is used as username.
 
+**auth.js:**
+
 import { auth } from "./firebaseInit.js";
 import { onAuthStateChanged, signInWithPopup, signOut, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-auth.js";  
 
