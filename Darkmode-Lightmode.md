@@ -2,6 +2,8 @@
 Created by: Adam  
 Allows user to flip between Lightmode and Darkmode.  
 
+themes.js:
+
 const THEME_STORAGE_KEY = "theme";  
 
 const root = document.documentElement;  
