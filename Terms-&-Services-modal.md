@@ -1,7 +1,7 @@
 # Terms & Services modal  
 Created by: Zarak
 
-
+**ternsConditions.js:**  
 
 document.addEventListener('DOMContentLoaded', function() {
   const termsModal = document.getElementById('termsModal');
