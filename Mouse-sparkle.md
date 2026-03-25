@@ -1,6 +1,7 @@
 # Mouse Sparkle
 
 created by: Elias
+**trail.js:**
 
 function getCurrentSparkleColor() {  
   const isLight = document.documentElement.getAttribute("data-theme") === "light";  
