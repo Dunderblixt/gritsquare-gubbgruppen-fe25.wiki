@@ -1,5 +1,7 @@
 # Drag Favorites  
-Created by: David
+Created by: David  
+
+**dragfavorite.js:**
 
 export function setupDragAndFavorite(addFavoriteByKey, onFavoriteAdded) {  
   const favoriteZone = document.getElementById("favoriteZone");  
