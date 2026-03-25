@@ -1,4 +1,4 @@
-# # Like-feature 
+# # Like-Button 
 Created by: Salma
 
 const likeBtn = div.querySelector(".like-btn");  
