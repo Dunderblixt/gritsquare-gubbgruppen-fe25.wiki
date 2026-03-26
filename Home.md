@@ -1,23 +1,29 @@
-Welcome to the gritsquare-gubbgruppen-fe25 wiki!  
-Gubbchat is a messaging board built with a Firebase API.  
-It was created by TeamGubbe.  
-Team Features: 
-Sorting: Bella  
-Google-Sign in: Henrik  
-Drag-Delete Function: Mohammed  
-Profanity Filter: Mohammed  
-Light/Darkmode: Adam  
-Terms & Services popup on load: Zarak  
+# Welcome to the Gubbchat Wiki
 
-Additional features:  
-Timestamps on hover: Eddie  
-User-based message search: Isak  
-Like-button+counter: Salma  
-Replies-feature: Eddie  
-Emoji feature: Elin  
-Text color: Elin  
-Search by User: Isak  
-Translator: Ali  
-Favorite feature: David  
-Mousetrail: Elias  
-Replies: Eddie  
+**Gubbchat** is a real-time messaging board built with Firebase.
+
+
+
+---
+
+## About the Project
+
+Gubbchat lets users post messages, react to them, and interact in real time. Users can sign in with Google to post under their own name, or post anonymously.  
+
+This was the original drawing conceptualizing the idea:  
+
+![Skiss Gubbchat](https://raw.githubusercontent.com/Dunderblixt/gritsquare-gubbgruppen-fe25/main/skiss-gubbchat.jpg)  
+
+We then made a digital mockup  
+![Mockup Gubbchat](https://raw.githubusercontent.com/Dunderblixt/gritsquare-gubbgruppen-fe25/main/Mockup%20Gubbchat.jpg)
+---
+
+## Features
+
+All features are documented on the [[Features]] page.
+
+---
+
+## Contributing
+
+See [CONTRIBUTING.md](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/blob/main/CONTRIBUTING.md) for guidelines.
