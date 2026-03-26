@@ -3,7 +3,7 @@ Created by: Adam
 Allows user to flip between Lightmode and Darkmode.  
 
 **themes.js:**
-
+```js
 const THEME_STORAGE_KEY = "theme";  
 
 const root = document.documentElement;  
@@ -38,3 +38,4 @@ if (toggleBtn) {
     updateToggleLabel();  
   });  
 }
+```
