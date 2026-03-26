@@ -1,5 +1,6 @@
 # Emoji Feature  
 Created by: Elin  
+[Emoji.js](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/blob/main/script/emoji.js)  
 
   const emojiCodes = [0x1F474,0x1F600, 0x1F60D, 0x1F602,0x1F44D];  
   const selectEl = document.querySelector("#emojis");  
