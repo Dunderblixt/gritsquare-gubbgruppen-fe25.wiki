@@ -3,7 +3,7 @@ Created by: David
 
 **dragfavorite.js:**
 
-´´´js
+```.js
 export function setupDragAndFavorite(addFavoriteByKey, onFavoriteAdded) {  
   const favoriteZone = document.getElementById("favoriteZone");  
   if (!favoriteZone) return;  
@@ -32,4 +32,4 @@ export function setupDragAndFavorite(addFavoriteByKey, onFavoriteAdded) {
     }  
   });  
 }  
-´´´
+```
