@@ -1,6 +1,6 @@
 # Emoji Feature  
 Created by: Elin  
-document.addEventListener("DOMContentLoaded", () => {  
+
   const emojiCodes = [0x1F474,0x1F600, 0x1F60D, 0x1F602,0x1F44D];  
   const selectEl = document.querySelector("#emojis");  
   const messageInput = document.querySelector("#messageInput");  
@@ -55,5 +55,4 @@ document.addEventListener("DOMContentLoaded", () => {
     messageInput.value = "";  
     messageInput.focus();  
     messagesList.scrollTop = messagesList.scrollHeight;  
-  });
-});
+  }); 
