@@ -90,6 +90,90 @@ deleteZone.addEventListener("drop", async (e) => {
 }
 ```
 ---
+## Edit Messages  
+Created by: [Adam](github.com/AdamTimrell)
+[Pull Request](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/pull/45)
+
+The code sits within the function displayAllUsers, :
+```js
+        const editBtn = div.querySelector(".edit-btn");
+        if (editBtn && messageTitle) {
+            editBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                if (div.classList.contains("is-editing")) return;
+                div.classList.add("is-editing");
+                div.setAttribute("draggable", "false");
+
+                const currentText = messageTitle.querySelector(".message-text")?.textContent || "";
+                const editForm = document.createElement("form");
+                editForm.className = "edit-form";
+                editForm.innerHTML = `
+                    <input class="edit-input" type="text" value="${currentText.replace(/\"/g, "&quot;")}" />
+                    <div class="edit-actions">
+                        <button type="submit" class="btn btn-burnt-peach btn-sm">Save</button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm edit-cancel">Cancel</button>
+                    </div>
+                `;
+
+                const textSpan = messageTitle.querySelector(".message-text");
+                if (textSpan) textSpan.replaceWith(editForm);
+
+                const input = editForm.querySelector(".edit-input");
+                if (input) {
+                    input.focus();
+                    input.setSelectionRange(input.value.length, input.value.length);
+                }
+
+                const cancelBtn = editForm.querySelector(".edit-cancel");
+                if (cancelBtn) {
+                    cancelBtn.addEventListener("click", () => {
+                        const restored = document.createElement("span");
+                        restored.className = "message-text";
+                        restored.style.color = user.color || "#000";
+                        restored.textContent = currentText || "Inget meddelande";
+                        editForm.replaceWith(restored);
+                        div.classList.remove("is-editing");
+                        div.setAttribute("draggable", "true");
+                    });
+                }
+
+                editForm.addEventListener("submit", async (event) => {
+                    event.preventDefault();
+                    const nextRaw = input ? input.value.trim() : "";
+                    if (!nextRaw) {
+                        alert("Message cannot be empty");
+                        return;
+                    }
+                    const nextValue = censorBadWords(nextRaw);
+                    const ok = await updateUser(key, {
+                        message: nextValue,
+                        editedAt: Date.now(),
+                    });
+                    if (!ok) {
+                        alert("Failed to update message");
+                        return;
+                    }
+
+                    const updated = document.createElement("span");
+                    updated.className = "message-text";
+                    updated.style.color = user.color || "#000";
+                    updated.textContent = nextValue;
+                    editForm.replaceWith(updated);
+
+                    let edited = messageTitle.querySelector(".message-edited");
+                    if (!edited) {
+                        edited = document.createElement("small");
+                        edited.className = "message-edited";
+                        edited.textContent = "(edited)";
+                        messageTitle.append(" ", edited);
+                    }
+                    div.classList.remove("is-editing");
+                    div.setAttribute("draggable", "true");
+                });
+            });
+        }
+```
+---
 ## Emojis
 
 Created by: [Elin](https://github.com/ElinmK)  
@@ -812,6 +896,72 @@ export const search = async () => {
 }
 search()
 ```
-
 ---
-## Edit Messages
+# Translator  
+Created by: [Ali]()
+
+**translate.js:**  
+```js
+let currentLang = 'sv';  
+let googleReady = false;  
+
+
+window.googleTranslateElementInit = function () {  
+  new google.translate.TranslateElement({  
+    pageLanguage: 'sv,en',  
+    includedLanguages: 'sv,en',  
+    layout: google.translate.TranslateElement.InlineLayout.SIMPLE  
+  }, 'google_translate_element');  
+
+  googleReady = true;  
+  removeGoogleBar();  
+};  
+
+
+function loadGoogleScript() {  
+  const script = document.createElement('script');  
+
+  script.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";  
+  script.async = true;  
+  script.defer = true;  
+
+  document.body.appendChild(script);  
+}  
+
+
+function removeGoogleBar() {  
+  const interval = setInterval(() => {  
+    const frame = document.querySelector('.goog-te-banner-frame');  
+    if (frame) {  
+      frame.remove();  
+      clearInterval(interval);  
+    }  
+  }, 500);  
+}  
+
+document.addEventListener("DOMContentLoaded", () => {  
+  const btn = document.getElementById("langBtn");  
+
+  btn.addEventListener("click", () => {  
+
+    if (!googleReady) {  
+      console.log("⏳ Google not ready yet");  
+      return;  
+    }  
+
+    const targetLang = currentLang === 'sv' ? 'en' : 'sv';  
+
+    const select = document.querySelector(".goog-te-combo");  
+
+    if (select) {  
+      select.value = targetLang;  
+      select.dispatchEvent(new Event("change"));  
+
+      currentLang = targetLang;  
+      btn.textContent = currentLang === 'sv' ? "English" : "Svenska";  
+    }  
+  });  
+});
+```
+---
+
