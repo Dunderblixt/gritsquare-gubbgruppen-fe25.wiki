@@ -13,3 +13,4 @@ Profanity Filter
 Sign-in  
 Sort by User  
 Terms & Conditions  
+Replies
