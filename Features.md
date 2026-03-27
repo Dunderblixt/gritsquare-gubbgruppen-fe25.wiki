@@ -739,6 +739,7 @@ export function sortUsersByName(users) {
         return 0;
     });
 }
+``` 
 ---
 ## Search by User
 Created by [Isak](github.com/Isakgit24)
