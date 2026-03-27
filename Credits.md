@@ -21,10 +21,10 @@
 | [Eddie](https://github.com/eddiewn) | [Replies](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#replies), [Timestamps on Hover](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#timestamp-on-hover)  |
 | [Isak](https://github.com/Isakgit24) | [Search by User](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#search-by-user) |
 | [Salma](https://github.com/salmaharastani)| [Like-reaction](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#like-reaction), [Like-Firework-animation](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#like-firework-animation) |
-| [Elin](https://github.com/ElinmK) | [Emojis](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#emojis), Text color |
-| [Ali](https://github.com/Hammadi15) | Translator |
-| [David](https://github.com/Davve420) | Favorites and filter, Drag to Favorite |
-| [Elias](https://github.com/eliassjoholm) | Mouse sparkle trail |
+| [Elin](https://github.com/ElinmK) | [Emojis](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#emojis), [Color-Picker](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#color-picker) |
+| [Ali](https://github.com/Hammadi15) | [Translator](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#translator) |
+| [David](https://github.com/Davve420) | [Favorites & Favorite Filter](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#favorites-and-filter-favorites-2-in-1-features) |
+| [Elias](https://github.com/eliassjoholm) | [Mouse sparkle](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#mouse-sparkle) |
 
 ---
 
