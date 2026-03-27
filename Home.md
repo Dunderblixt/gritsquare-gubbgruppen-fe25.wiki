@@ -10,11 +10,9 @@
 
 Gubbchat lets users post messages, react to them, and interact in real time. Users can sign in with Google to post under their own name, or post anonymously.  
 
-This was the original drawing conceptualizing the idea:  
+Conceptualizing the idea:  
+![Skiss Gubbchat](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/blob/main/skiss-gubbchat.jpg)
 
-![Skiss Gubbchat](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/blob/main/skiss-gubbchat.jpg)  
-
-We then made a digital mockup  
 ![Mockup Gubbchat](https://raw.githubusercontent.com/Dunderblixt/gritsquare-gubbgruppen-fe25/main/Mockup%20Gubbchat.jpg)
 ---
 
