@@ -272,7 +272,7 @@ export async function migrateGuestFavoritesToUser(userId) {
 Created by: [Salma](https://github.com/salmaharastani)  
 
 [Pull Request](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/pull/29)  
-
+Edited to link to firebase [[8798c44abd824bd849f02423cb02cbfd43b7f72d]]  
 In uiMessages.js:
 ```js
 const likeBtn = div.querySelector(".like-btn");
@@ -282,7 +282,9 @@ likeBtn.addEventListener("click", () => {
   likes++;
   likeBtn.textContent = `❤️ ${likes}`;
 });
+
 ```
+
 ---
 ## Like-Firework-animation  
 Created by: [Salma](https://github.com/salmaharastani)  
@@ -508,9 +510,308 @@ export function sortUsersByName(users) {
 
 ---
 ## Terms & Conditions  
+  
+Created by: [Zarak](https://github.com/syedzarak3238)
+
+**termsConditions.js:**  
+```js
+document.addEventListener('DOMContentLoaded', function() {
+  const termsModal = document.getElementById('termsModal');
+  const acceptTermsBtn = document.getElementById('acceptTermsBtn');
+  const declineTermsBtn = document.getElementById('declineTermsBtn');
+  const declineBtn = document.getElementById('declineBtn');
+  const agreeCheckbox = document.getElementById('agreeCheckbox');
+  
+  const TERMS_ACCEPTED_KEY = 'gubbChat_termsAccepted';
+
+  function hasUserAcceptedTerms() {
+    return localStorage.getItem(TERMS_ACCEPTED_KEY) === 'true';
+  }
+
+  function showTermsModal() {
+    if (termsModal) {
+      termsModal.classList.remove('hidden');
+    }
+  }
+
+  function hideTermsModal() {
+    if (termsModal) {
+      termsModal.classList.add('hidden');
+    }
+  }
+
+  function acceptTerms() {
+    localStorage.setItem(TERMS_ACCEPTED_KEY, 'true');
+    hideTermsModal();
+  }
+
+  function declineTerms() {
+    hideTermsModal();
+  }
+
+  if (!hasUserAcceptedTerms()) {
+    showTermsModal();
+  } else {
+    hideTermsModal();
+  }
+
+  
+  if (agreeCheckbox) {
+    agreeCheckbox.addEventListener('change', function() {
+      acceptTermsBtn.disabled = !this.checked;
+    });
+  }
+
+  if (acceptTermsBtn) {
+    acceptTermsBtn.addEventListener('click', acceptTerms);
+  }
+
+  if (declineTermsBtn) {
+    declineTermsBtn.addEventListener('click', declineTerms);
+  }
+
+  if (declineBtn) {
+    declineBtn.addEventListener('click', declineTerms);
+  }
+});
+```
+
 ---
 ## Replies
+Created by: [Eddie](github.com/eddiwn)  
+[Pull Request](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/pull/44/)  
+
+```js
+export async function postReply(reply) {
+  const url = "https://flaskpost-8adcc-default-rtdb.europe-west1.firebasedatabase.app/replies.json";
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      body: JSON.stringify(reply),
+      headers: { "Content-Type": "application/json" },
+    });
+    if (!res.ok) throw new Error(`Failed to post reply: ${res.status}`);
+    return await res.json();
+  } catch (error) {
+    console.error("Error posting reply:", error);
+    return null;
+  }
+}
+
+export async function getAllReplies() {
+  const url = "https://flaskpost-8adcc-default-rtdb.europe-west1.firebasedatabase.app/replies.json";
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`Failed to fetch users: ${res.status} ${res.statusText}`);
+    return await res.json();
+  } catch (error) {
+    console.error("Error fetching users:", error);
+    return null;
+  }
+}
+let replies = await getAllReplies();
+function getSortFunction() {
+  if (currentSortMode === "name") return sortUsersByName;
+      currentFavorites = await getFavoritesForCurrentUser(window.currentUserId);
+      renderUsers();
+    },
+    replies: replies,
+  });
+}
+function renderUsers(nextUsers = currentUsers) {
+  currentUsers = nextUsers;
+  displayAllUsers(currentUsers, getSortFunction(), {
+    favoritesSet: currentFavorites,
+    onFavoriteToggle: async (messageKey) => {
+      const success = await toggleFavoriteForCurrentUser(messageKey, window.currentUserId);
+      if (!success) {
+        alert("Kunde inte uppdatera favorit");
+        return;
+      }
+
+      currentFavorites = await getFavoritesForCurrentUser(window.currentUserId);
+      renderUsers();
+    },
+    replies: replies,
+  });
+}
+export const renderReplies = async (replies, parent_id, repliesDiv) => {
+
+    for (const key in replies) {
+        if (!Object.hasOwn(replies, key)) return;
+
+        const element = replies[key];
+        console.log(element);
+        // console.log(element.parent_id)
+        if (element.parent_id === parent_id) {
+            console.log(`${element.message} is a reply to ${parent_id}`);
+            const replyDiv = document.createElement("div");
+
+            replyDiv.classList.add(
+                "message",
+                "reply",
+                "list-group-item",
+                "list-group-item-action",
+                "bg-white",
+                "text-dark",
+                "border-secondary",
+                "rounded-3",
+                "mb-2",
+            );
+
+            replyDiv.innerHTML = `
+            <p>${element.message}</p>
+                </div>
+                <div class="message-time-div rounded">
+                <small class="message-time">${new Date(element.createdAt).toLocaleString("sv-SE")}</small>
+                </div>
+            `;
+
+            repliesDiv.appendChild(replyDiv);
+        }
+    }
+};
+export const sendReply = async (messageKey, text = "") => {
+
+    if (!text || !text.trim()) {
+        return alert("Skriv ett svar först.");
+    }
+
+    let safeMessage = text;
+    try {
+        safeMessage = censorBadWords(text);
+    } catch (error) {
+        console.error("Censur-fel vid svar:, skickar obehandlat svar:", error);
+        safeMessage = text;
+    }
+
+    const replyData = {
+        message: safeMessage,
+        parent_id: messageKey,
+        user_id: 0,
+        createdAt: Date.now(),
+    };
+
+    try {
+        const response = await postReply(replyData)
+        if(response){
+                  const users = await getAllUsers();
+                  const replies = await getAllReplies();
+                  displayAllUsers(users, undefined, {replies});
+
+        }
+    } catch (error) {
+        console.error("Kunde inte skicka svaret:", error);
+        alert("Fel vid skickning av svaret. Försök igen.");
+    }
+};
+
+export function sortUsersByName(users) {
+   if (!users) return [];
+    return Object.entries(users).sort(([, a], [, b]) => {
+        const nameA = (a.name || "").toLowerCase();
+        const nameB = (b.name || "").toLowerCase();
+        if (nameA < nameB) return -1;
+        if (nameA > nameB) return 1;
+        return 0;
+    });
+}
 ---
 ## Search by User
+Created by [Isak](github.com/Isakgit24)
+[Pull Request](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/pull/39)
+
+```js
+
+import { getAllUsers } from "./userApi.js"
+import { displayAllUsers } from "./uiMessages.js"
+
+
+
+
+const all = await getAllUsers()
+
+
+
+
+
+
+
+
+console.log(all)
+
+
+
+
+const searchForm = document.querySelector('#searchForm')
+const input = document.querySelector('#searchBar')
+
+
+console.log(searchForm)
+
+
+
+
+export const search = async () => {
+
+
+
+
+    searchForm.addEventListener('submit', e => {
+        e.preventDefault()
+
+
+
+
+
+
+
+
+
+
+
+
+        const filteredUsers = {}
+   
+        const searchValue = input.value.trim().toLowerCase()
+        console.log(searchValue)
+
+
+
+
+        for (const key in all) {
+            const users = all[key]
+            //console.log(users)
+
+
+
+
+            if (users.name.toLowerCase().includes(searchValue)) {
+                console.log('matches')
+                filteredUsers[key] = users
+                input.value = ''
+            }
+        }
+
+
+  if (Object.keys(filteredUsers).length === 0) {
+            alert('there is no user with that name')
+        } else {
+            displayAllUsers(filteredUsers)
+        }
+         input.value = ''
+    })
+
+
+
+
+
+
+
+
+}
+search()
+```
+
 ---
 ## Edit Messages
