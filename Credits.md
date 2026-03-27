@@ -18,13 +18,13 @@
 
 | Name | Feature |
 |---|---|
-| Eddie | Replies, Timestamps on hover  |
-| Isak | User-based message search |
-| Salma | Like button & counter, Fireworks on every 10 likes |
-| Elin | Emoji picker, Text color |
-| Ali | Translator |
-| David | Favorites and filter, Drag to Favorite |
-| Elias | Mouse sparkle trail |
+| [Eddie](https://github.com/eddiewn) | Replies, Timestamps on hover  |
+| [Isak](https://github.com/Isakgit24) | User-based message search |
+| [Salma](https://github.com/salmaharastani)| Like button & counter, Fireworks on every 10 likes |
+| [Elin](https://github.com/ElinmK) | Emoji picker, Text color |
+| [Ali](https://github.com/Hammadi15) | Translator |
+| [David](https://github.com/Davve420) | Favorites and filter, Drag to Favorite |
+| [Elias](https://github.com/eliassjoholm) | Mouse sparkle trail |
 
 ---
 
