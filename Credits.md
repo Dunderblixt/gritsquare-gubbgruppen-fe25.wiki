@@ -6,11 +6,11 @@
 
 | Member | Feature |
 |---|---|
-| [Bella](https://github.com/isabellLj) | Sorting messages |
-| [Henrik](https://github.com/Dunderblixt) | Google Sign-In |
-| [Mohammed](https://github.com/mohammed-alpha91) | Drag to Delete, Profanity Filter, Pop sound |
-| [Adam](https://github.com/AdamTimrell) | DarkMode, Message edit |
-| [Zarak](https://github.com/syedzarak3238) | Terms & Services modal |
+| [Henrik](https://github.com/Dunderblixt) | Team Leader, Google Sign-In |
+| [Bella](https://github.com/isabellLj) | [Sort By User](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#sort-by-user) |
+| [Mohammed](https://github.com/mohammed-alpha91) | [Drag to Delete](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#drag-to-delete), [Profanity Filter](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#profanity-filter), [Pop sound](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#profanity-filter) |
+| [Adam](https://github.com/AdamTimrell) | [DarkMode](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#darkmode), [Edit Messages](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#edit-messages) |
+| [Zarak](https://github.com/syedzarak3238) | [Terms & Conditions](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#terms--conditions) |
 
 ---
 
