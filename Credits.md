@@ -9,7 +9,7 @@
 | Bella | Sorting messages |
 | Henrik | Google Sign-In |
 | Mohammed | Drag to Delete, Profanity Filter, Pop sound |
-| Adam | Dark / Light Mode |
+| Adam | DarkMode, Message edit |
 | Zarak | Terms & Services modal |
 
 ---
