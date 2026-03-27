@@ -1,7 +1,7 @@
 # Features  
 ---
 ## Color-Picker
-Created by:[Elink](https://github.com/ElinmK)  
+Created by: [Elink](https://github.com/ElinmK)  
 [Pull Request](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/pull/41)  
 
 **in postForm.js_**
