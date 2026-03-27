@@ -6,7 +6,7 @@
 
 | Member | Feature |
 |---|---|
-| [Henrik](https://github.com/Dunderblixt) | Team Leader, Google Sign-In |
+| [Henrik](https://github.com/Dunderblixt) Team Leader | , [Google Sign-In](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#sign-in) |
 | [Bella](https://github.com/isabellLj) | [Sort By User](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#sort-by-user) |
 | [Mohammed](https://github.com/mohammed-alpha91) | [Drag to Delete](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#drag-to-delete), [Profanity Filter](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#profanity-filter), [Pop sound](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#profanity-filter) |
 | [Adam](https://github.com/AdamTimrell) | [DarkMode](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#darkmode), [Edit Messages](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#edit-messages) |
@@ -18,10 +18,10 @@
 
 | Name | Feature |
 |---|---|
-| [Eddie](https://github.com/eddiewn) | Replies, Timestamps on hover  |
-| [Isak](https://github.com/Isakgit24) | User-based message search |
-| [Salma](https://github.com/salmaharastani)| Like button & counter, Fireworks on every 10 likes |
-| [Elin](https://github.com/ElinmK) | Emoji picker, Text color |
+| [Eddie](https://github.com/eddiewn) | [Replies](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#replies), [Timestamps on Hover](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#timestamp-on-hover)  |
+| [Isak](https://github.com/Isakgit24) | [Search by User](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#search-by-user) |
+| [Salma](https://github.com/salmaharastani)| [Like-reaction](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#like-reaction), [Like-Firework-animation](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#like-firework-animation) |
+| [Elin](https://github.com/ElinmK) | [Emojis](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/wiki/Features#emojis), Text color |
 | [Ali](https://github.com/Hammadi15) | Translator |
 | [David](https://github.com/Davve420) | Favorites and filter, Drag to Favorite |
 | [Elias](https://github.com/eliassjoholm) | Mouse sparkle trail |
