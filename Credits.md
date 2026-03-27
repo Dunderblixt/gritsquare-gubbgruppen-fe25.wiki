@@ -6,11 +6,11 @@
 
 | Member | Feature |
 |---|---|
-| Bella | Sorting messages |
-| Henrik | Google Sign-In |
-| Mohammed | Drag to Delete, Profanity Filter, Pop sound |
-| Adam | DarkMode, Message edit |
-| Zarak | Terms & Services modal |
+| [Bella](https://github.com/isabellLj) | Sorting messages |
+| [Henrik](https://github.com/Dunderblixt) | Google Sign-In |
+| [Mohammed](https://github.com/mohammed-alpha91) | Drag to Delete, Profanity Filter, Pop sound |
+| [Adam](https://github.com/AdamTimrell) | DarkMode, Message edit |
+| [Zarak](https://github.com/syedzarak3238) | Terms & Services modal |
 
 ---
 
