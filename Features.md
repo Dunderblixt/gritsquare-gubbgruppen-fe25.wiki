@@ -897,7 +897,7 @@ export const search = async () => {
 search()
 ```
 ---
-# Translator  
+## Translator  
 Created by: [Ali]()
 
 **translate.js:**  
@@ -963,5 +963,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });  
 });
 ```
+---
+
 ---
 
