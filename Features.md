@@ -481,6 +481,31 @@ export function setupAuth({ onAuthUserChange } = {}) {
 ```
 ---
 ## Sort by User  
+Created by: [Bella](github.com/isabelleLj)
+[Original Pull Request](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/pull/22)
+Restored in [Pull Request #23](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/pull/23/changes)  
+
+```js
+export function sortUsersByCreatedAt(users) {
+    if (!users) return [];
+    return Object.entries(users).sort(
+        ([, a], [, b]) => (b.createdAt || 0) - (a.createdAt || 0),
+    );
+}
+
+export function sortUsersByName(users) {
+    if (!users) return [];
+    return Object.entries(users).sort(([, a], [, b]) => {
+        const nameA = (a.name || "").toLowerCase();
+        const nameB = (b.name || "").toLowerCase();
+        if (nameA < nameB) return -1;
+        if (nameA > nameB) return 1;
+        return 0;
+    });
+}
+
+```
+
 ---
 ## Terms & Conditions  
 ---
