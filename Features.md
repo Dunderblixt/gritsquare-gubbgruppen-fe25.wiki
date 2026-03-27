@@ -49,9 +49,8 @@ if (toggleBtn) {
 
 ## Drag to Delete  
 
-
 Created by: [Mohammed](https://github.com/mohammed-alpha91)  
-
+Allows users to delete messages by dragging them to a delete box.  
 
 [Pull request](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/pull/9)
 **dragdelete.js:**  
@@ -92,6 +91,7 @@ deleteZone.addEventListener("drop", async (e) => {
 ---
 ## Edit Messages  
 Created by: [Adam](github.com/AdamTimrell)
+Allows signed in users to edit their messages.  
 [Pull Request](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/pull/45)
 
 The code sits within the function displayAllUsers, :
@@ -177,6 +177,7 @@ The code sits within the function displayAllUsers, :
 ## Emojis
 
 Created by: [Elin](https://github.com/ElinmK)  
+Choose emojis to add to your messages.  
 [Emoji.js](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/blob/main/script/emoji.js)  
 
 [Pull Request](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/pull/40)
@@ -240,7 +241,9 @@ Created by: [Elin](https://github.com/ElinmK)
 ---
 
 ## Favorites and Filter Favorites (2-in-1 features)
- 
+ Allows users to mark messages as favorites. 
+ If you are not signed in, favorites are stored locally, if you then log in, you are asked if you want to merge the locally stored items to your account's favorites.  
+Filter-button hides all non-favorites.  
 Created by: [David](https://github.com/Davve420)  
 Let's user add and remove favorites, and sort favorites first.
 
@@ -352,11 +355,11 @@ export async function migrateGuestFavoritesToUser(userId) {
 }
 ```
 ---
-## Like-button  
+## Like-reaction  
 Created by: [Salma](https://github.com/salmaharastani)  
-
+Allows users to like messages. Likes are shown with a counter.  
 [Pull Request](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/pull/29)  
-Edited to link to firebase [[8798c44abd824bd849f02423cb02cbfd43b7f72d]]  
+Edited to link to firebase: SHA: [[8798c44abd824bd849f02423cb02cbfd43b7f72d]]  
 In uiMessages.js:
 ```js
 const likeBtn = div.querySelector(".like-btn");
@@ -372,7 +375,7 @@ likeBtn.addEventListener("click", () => {
 ---
 ## Like-Firework-animation  
 Created by: [Salma](https://github.com/salmaharastani)  
-
+Shows fireworks every 10 likes.  
 [Pull Request](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/pull/32)  
 
 **uiMessages.js:**  
@@ -398,7 +401,7 @@ function showFirework() {
 ```
 ---
 ## Mouse-sparkle  
-
+Adds a darkmode/lightmode-fitting sparkle to mouse-movements.  
 
 created by: [Elias](https://github.com/eliassjoholm)  
 
@@ -435,6 +438,7 @@ document.addEventListener("mousemove", function(e) {
 ---
 ## Pop-sound  
 Created by: [Mohammed](https://github.com/mohammed-alpha91)  
+Plays a pop-sound when a message is sent.  
 
 [Pull Request](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/pull/12)  
 
@@ -483,7 +487,7 @@ export function setupPostForm({ displayAllUsers }) {
 ---
 ## Profanity Filter  
 Created by: [Mohammed](https://github.com/mohammed-alpha91)  
-
+Hides most common bad words  
 [Pull Request](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/pull/8)
 
 
@@ -506,6 +510,7 @@ const userObj = {
 ---
 ## Sign-in  
 Created by: [Henrik](github.com/Dunderblixt)(Owner)
+Allows users to sign in with their Google account. Signed in users get special features.  
 
 ```js
 import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js";
@@ -567,7 +572,8 @@ export function setupAuth({ onAuthUserChange } = {}) {
 ```
 ---
 ## Sort by User  
-Created by: [Bella](github.com/isabelleLj)
+Created by: [Bella](github.com/isabelleLj)  
+Allows users to sort messages by username instead of latest first.  
 [Original Pull Request](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/pull/22)
 Restored in [Pull Request #23](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/pull/23/changes)  
 
@@ -592,73 +598,6 @@ export function sortUsersByName(users) {
 
 ```
 
----
-## Terms & Conditions  
-  
-Created by: [Zarak](https://github.com/syedzarak3238)
-
-**termsConditions.js:**  
-```js
-document.addEventListener('DOMContentLoaded', function() {
-  const termsModal = document.getElementById('termsModal');
-  const acceptTermsBtn = document.getElementById('acceptTermsBtn');
-  const declineTermsBtn = document.getElementById('declineTermsBtn');
-  const declineBtn = document.getElementById('declineBtn');
-  const agreeCheckbox = document.getElementById('agreeCheckbox');
-  
-  const TERMS_ACCEPTED_KEY = 'gubbChat_termsAccepted';
-
-  function hasUserAcceptedTerms() {
-    return localStorage.getItem(TERMS_ACCEPTED_KEY) === 'true';
-  }
-
-  function showTermsModal() {
-    if (termsModal) {
-      termsModal.classList.remove('hidden');
-    }
-  }
-
-  function hideTermsModal() {
-    if (termsModal) {
-      termsModal.classList.add('hidden');
-    }
-  }
-
-  function acceptTerms() {
-    localStorage.setItem(TERMS_ACCEPTED_KEY, 'true');
-    hideTermsModal();
-  }
-
-  function declineTerms() {
-    hideTermsModal();
-  }
-
-  if (!hasUserAcceptedTerms()) {
-    showTermsModal();
-  } else {
-    hideTermsModal();
-  }
-
-  
-  if (agreeCheckbox) {
-    agreeCheckbox.addEventListener('change', function() {
-      acceptTermsBtn.disabled = !this.checked;
-    });
-  }
-
-  if (acceptTermsBtn) {
-    acceptTermsBtn.addEventListener('click', acceptTerms);
-  }
-
-  if (declineTermsBtn) {
-    declineTermsBtn.addEventListener('click', declineTerms);
-  }
-
-  if (declineBtn) {
-    declineBtn.addEventListener('click', declineTerms);
-  }
-});
-```
 
 ---
 ## Replies
@@ -806,78 +745,28 @@ Created by [Isak](github.com/Isakgit24)
 [Pull Request](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/pull/39)
 
 ```js
-
 import { getAllUsers } from "./userApi.js"
 import { displayAllUsers } from "./uiMessages.js"
-
-
-
-
 const all = await getAllUsers()
-
-
-
-
-
-
-
-
 console.log(all)
-
-
-
-
 const searchForm = document.querySelector('#searchForm')
 const input = document.querySelector('#searchBar')
-
-
 console.log(searchForm)
-
-
-
-
 export const search = async () => {
-
-
-
-
     searchForm.addEventListener('submit', e => {
         e.preventDefault()
-
-
-
-
-
-
-
-
-
-
-
-
         const filteredUsers = {}
-   
         const searchValue = input.value.trim().toLowerCase()
         console.log(searchValue)
-
-
-
-
         for (const key in all) {
             const users = all[key]
             //console.log(users)
-
-
-
-
             if (users.name.toLowerCase().includes(searchValue)) {
                 console.log('matches')
                 filteredUsers[key] = users
                 input.value = ''
             }
         }
-
-
   if (Object.keys(filteredUsers).length === 0) {
             alert('there is no user with that name')
         } else {
@@ -885,17 +774,78 @@ export const search = async () => {
         }
          input.value = ''
     })
-
-
-
-
-
-
-
-
 }
 search()
 ```
+---
+## Terms & Conditions  
+  
+Created by: [Zarak](https://github.com/syedzarak3238)  
+Shows terms and conditions modal if you haven't accepted before.
+
+**termsConditions.js:**  
+```js
+document.addEventListener('DOMContentLoaded', function() {
+  const termsModal = document.getElementById('termsModal');
+  const acceptTermsBtn = document.getElementById('acceptTermsBtn');
+  const declineTermsBtn = document.getElementById('declineTermsBtn');
+  const declineBtn = document.getElementById('declineBtn');
+  const agreeCheckbox = document.getElementById('agreeCheckbox');
+  
+  const TERMS_ACCEPTED_KEY = 'gubbChat_termsAccepted';
+
+  function hasUserAcceptedTerms() {
+    return localStorage.getItem(TERMS_ACCEPTED_KEY) === 'true';
+  }
+
+  function showTermsModal() {
+    if (termsModal) {
+      termsModal.classList.remove('hidden');
+    }
+  }
+
+  function hideTermsModal() {
+    if (termsModal) {
+      termsModal.classList.add('hidden');
+    }
+  }
+
+  function acceptTerms() {
+    localStorage.setItem(TERMS_ACCEPTED_KEY, 'true');
+    hideTermsModal();
+  }
+
+  function declineTerms() {
+    hideTermsModal();
+  }
+
+  if (!hasUserAcceptedTerms()) {
+    showTermsModal();
+  } else {
+    hideTermsModal();
+  }
+
+  
+  if (agreeCheckbox) {
+    agreeCheckbox.addEventListener('change', function() {
+      acceptTermsBtn.disabled = !this.checked;
+    });
+  }
+
+  if (acceptTermsBtn) {
+    acceptTermsBtn.addEventListener('click', acceptTerms);
+  }
+
+  if (declineTermsBtn) {
+    declineTermsBtn.addEventListener('click', declineTerms);
+  }
+
+  if (declineBtn) {
+    declineBtn.addEventListener('click', declineTerms);
+  }
+});
+```
+
 ---
 ## Translator  
 Created by: [Ali]()
