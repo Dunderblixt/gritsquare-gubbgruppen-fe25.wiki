@@ -1,5 +1,36 @@
 # Features  
 ---
+## Color-Picker
+Created by:[Elink](https://github.com/ElinmK)  
+[Pull Request](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/pull/41)  
+
+**in postForm.js_**
+```js
+const colorPicker = document.getElementById("textColorPicker");
+
+   colorPicker.addEventListener("input", () => {
+    messageInput.style.color = colorPicker.value;
+  });
+
+  postBtn.addEventListener("click", async (e) => {
+    e.preventDefault();
+      owner: window.currentUserId || "anonymous",
+      name: censoredName,
+      message: censoredMessage,
+      color: document.getElementById("textColorPicker").value,
+      createdAt: Date.now(),
+    };
+
+        usernameInput.value = "";
+      }
+      messageInput.value = "";
+       messageInput.style.color = "#000000";
+       colorPicker.value = "#000000";
+    } else {
+      alert("Failed to post message, please try again");
+    }
+```
+---
 
 ## Darkmode
 Created by: [Adam](https://github.com/AdamTimrell)  
