@@ -845,6 +845,35 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 });
 ```
+---
+## Timestamp on Hover  
+Created by [Eddie](https://github.com/eddiewn)  
+
+[Pull Request](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/pull/26/)  
+
+**in style.css:**
+```css
+.message-time-div{
+    background-color: #f6f7fb;
+    padding: 10px;
+    display: flex;
+    position: absolute;
+    bottom: -32px;
+    left: 10px;
+    opacity: 0;
+}
+
+.message:hover > .message-content > .message-time-div,
+.reply:hover .message-time-div {
+    opacity: 1;
+    transition: opacity 0.5s ease;
+    transition-delay: 0.5s;
+}
+
+.message:has(.reply:hover) > .message-content > .message-time-div {
+    opacity: 0;
+}
+```
 
 ---
 ## Translator  
