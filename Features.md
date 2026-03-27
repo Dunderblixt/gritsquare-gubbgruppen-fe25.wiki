@@ -12,28 +12,28 @@
 ---
 
 
-Favorites  
+## Favorites  
 ---
-Features  
+## Features  
 ---
-Fireworks animation  
+## Fireworks animation  
 ---
-Like-button  
+## Like-button  
 ---
-Mouse-sparkle  
+## Mouse-sparkle  
 ---
-Pop-sound  
+## Pop-sound  
 ---
-Profanity Filter  
+## Profanity Filter  
 ---
-Sign-in  
+## Sign-in  
 ---
-Sort by User  
+## Sort by User  
 ---
-Terms & Conditions  
+## Terms & Conditions  
 ---
-Replies
+## Replies
 ---
-Search by User
+## Search by User
 ---
-Edit Messages
+## Edit Messages
