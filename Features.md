@@ -14,3 +14,5 @@ Sign-in
 Sort by User  
 Terms & Conditions  
 Replies
+Search by User
+Edit Messages
