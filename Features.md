@@ -2,7 +2,8 @@
 ---
 
 ## Darkmode
-Created by: Adam  
+Created by: [Adam](https://github.com/AdamTimrell)  
+  
 Allows user to flip between Lightmode and Darkmode.  
 
 [Pull Request](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/pull/10)  
@@ -46,8 +47,46 @@ if (toggleBtn) {
 ```
 ---
 
-## Drag to Delete
+## Drag to Delete  
 
+
+Created by: [Mohammed](https://github.com/mohammed-alpha91)  
+
+**dragdelete.js:**  
+
+```js
+export function setupDragAndDelete(deleteUser, getAllUsers, displayAllUsers) {
+
+const deleteZone = document.getElementById("deleteZone");
+
+deleteZone.addEventListener("dragover", (e) => {
+  e.preventDefault();
+  deleteZone.classList.add("hover");
+});
+
+deleteZone.addEventListener("dragleave", () => {
+  deleteZone.classList.remove("hover");
+});
+
+deleteZone.addEventListener("drop", async (e) => {
+  e.preventDefault();
+  deleteZone.classList.remove("hover");
+
+  const key = e.dataTransfer.getData("text/plain");
+
+  if (key) {
+    const success = await deleteUser(key);
+
+    if (success) {
+      const users = await getAllUsers();
+      displayAllUsers(users);
+    } else {
+      alert("Kunde inte ta bort meddelandet");
+    }
+  }
+});
+}
+```
 ---
 ## Emojis
 ---
