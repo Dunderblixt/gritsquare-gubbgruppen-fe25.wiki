@@ -25,3 +25,7 @@ All features are documented on the [[Features]] page.
 ## Contributing
 
 See [CONTRIBUTING.md](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/blob/main/CONTRIBUTING.md) for guidelines.
+
+--- 
+## Credits
+For a comprehensive list of contributions, see the [[Credits]] page.
