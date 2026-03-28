@@ -272,11 +272,12 @@ Choose emojis to add to your messages.
 ---
 
 ## Favorites and Filter Favorites (2-in-1 features)
- Allows users to mark messages as favorites. 
- If you are not signed in, favorites are stored locally, if you then log in, you are asked if you want to merge the locally stored items to your account's favorites.  
-Filter-button hides all non-favorites.  
+  
+  
 Created by: [David](https://github.com/Davve420)  
-Let's user add and remove favorites, and sort favorites first.
+Allows users to mark messages as favorites. If you are not signed in, favorites are stored locally, if you then log in, you are asked if you want to merge the locally stored items to your account's favorites, stored in firebase.  
+Filter-button hides all non-favorites. 
+ and sort favorites first.
 
 **favorites.js:**
 ```js
