@@ -1,7 +1,8 @@
 # Features  
 ---
-## Color-Picker
+## Color-Picker  
 Created by: [Elin](https://github.com/ElinmK)  
+Allows user to choose text color for their messages  
 [Pull Request](https://github.com/Dunderblixt/gritsquare-gubbgruppen-fe25/pull/41)  
 
 **in postForm.js_**
